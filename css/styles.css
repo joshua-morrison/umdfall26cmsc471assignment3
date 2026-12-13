@@ -1,0 +1,78 @@
+/* Reset default styles */
+* {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0px auto;
+    line-height: 1.8;
+}
+
+/* Container styling for layout */
+.container {
+    font-family: Arial, sans-serif;
+}
+
+.graph-tabs {
+  margin-top: 1rem;
+}
+
+.tab-list {
+  display: flex;
+  border-bottom: 1px solid #aaa;
+}
+
+.tab-button {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #aaa;
+  border-bottom: 0;
+  background: #eee;
+  cursor: pointer;
+}
+
+.tab-button[aria-selected="true"] {
+  background: white;
+  font-weight: bold;
+}
+
+.tab-panel {
+  padding-top: 0.75rem;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+
+.Gauge {
+  display: flex;
+  flex-wrap: nowrap;
+  margin-top: 12px;
+}
+
+.Bar,
+.Time {
+  display: block;
+}
+
+.Bar svg,
+.Time svg {
+  display: block;
+}
+
+.x-axis path,
+.y-axis path,
+.x-axis line,
+.y-axis line {
+    stroke: #333;
+    shape-rendering: crispEdges;
+}
+
+.x-axis text,
+.y-axis text {
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.axis-label {
+    font-size: 14px;
+    font-weight: bold;
+}

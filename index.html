@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 3: Climate Model</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+    <div class="container" role="main"> <!-- Centers content and sets max width -->
+    <h1>Assignment 3: Climate Model</h1>
+    <h2>Video</h2>
+    <video width="500" height="300" controls><source src="media/recording.mp4" type="video/mp4">Video tag not supported.</video>
+    <h2>Basic Model</h2>
+    <p>Burning fossil fuels causes carbon dioxide to enter the atmosphere. Carbon dioxide traps outgoing heat trying to escape Earth but not incoming heat from the Sun, which warms the planet. But that’s only the beginning.</p>
+    <p>This first simulation shows a very basic climate model. It starts on March 1, 1958, when carbon dioxide concentrations in the atmosphere first started being regularly recorded, and ends on October 31, 2024, using carbon dioxide concentration data from the Mauna Loa Observatory. From December 2022 through Februrary 2023, data was collected from the Mauna Kea Observatory instead, due to the eruption of Mauna Loa.</p>
+    <p>The amount of extra heat that is trapped by the extra carbon dioxide is called radiative forcing. You can see this in the first tab.</p>
+    <p>If you notice, however, there is also something called the Planck Response. This is based on the fact that as an object heats up, more heat tries to escape. You can see this effect in the second tab.</p>
+    <p>Global warming continues because carbon dioxide concentrations continue to increase.</p>
+    <p>The cyclical variation in carbon dioxide is due to seasons. In the spring, decidious plants start consuming large quantities of carbon dioxide that they stop consuming in the fall.</p>
+    <button onclick="run_basic()" class="runBasic">Run Simulation</button>
+    <div>
+        <div class = "modelBasic">
+            <div class="Gauge"></div>
+            <div class="Bar"></div>
+            <div class="Time"></div>
+        </div>
+    </div>
+    <h2>Water Vapor</h2>
+    <p>That’s not all. Water vapor is also a greenhouse gas. Water vapor has a short lifespan in the atmosphere due to the existance of rain, so this is mostly another response to carbon emissions along with the Planck Response.</p>
+    <p>As temperature rises, more water is able to be held by the atmosphere. Near the ocean, more water is available to evaporate into the atmosphere as well. As water rains down, more water evaporates from the ocean to replace it. As water is also a greenhouse gas, water vapor effects temperature in the same way that carbon dioxide does. You can see this effect in the third tab. Notice how the planck response is much higher in this scenario. This is because the temperature is higher.</p>
+    <p>I did not change the carbon dioxide concentrations at all. They are still the same measurements as they were in the first model. The only difference is the additional simulation of water vapor.</p>
+    <button onclick="run_vapor()" class="runVapor">Run Simulation</button>
+    <div>
+        <div class = "modelVapor">
+            <div class="Gauge"></div>
+            <div class="Bar"></div>
+            <div class="Time"></div>
+        </div>
+    </div>
+    <h2>Lag Time</h2>
+    <p>It may be hard to tell in the first two models, but there is a lag between a rise in carbon dioxide and the corresponding rise in temperature. Temperature will keep rising until the Planck response matches the radiative forcing from water vapor and carbon dioxide. To demonstrate this, this model stops updating carbon dioxide concentrations starting on January 1, 2000.</p>
+    <p>While the temperature anomaly is only 0.4°C by 2000, it takes time for the total forcing to return to zero. In that time, the planet continues to warm, up to 0.5°C. Warming will eventually stop once carbon dioxide concentrations stop rising, but it won't stop immediately.</p>
+    <button onclick="run_lag()" class="runLag">Run Simulation</button>
+    <div>
+        <div class = "modelLag">
+            <div class="Gauge"></div>
+            <div class="Bar"></div>
+            <div class="Time"></div>
+        </div>
+    </div>
+    <h2>Real Life</h2>
+    <p>Even the second climate model is still very simple. Just like there is a feedback from water vapor, there is also feedback from clouds, ice melting, different layers of the ocean, and even how much cooler the height where planes fly is compared to the surface. There are other greenhouse gases, like methane, and some of what we put into the atmosphere even counteracts these effects! All of these combine to result in the warming we see in real life.</p>
+    <p>This is actual temperature anomaly data recorded by NASA. Notice how the curve is a lot more bumpy. Real life is not as simple as a model.</p>
+    <p>Also notice this: the general trend is still roughly the same here as it was in the first two models.</p>
+    <div>
+        <div class = "realLife">
+        </div>
+    </div>
+    <h2>Data and Math</h2>
+    <p>If you want, you can see all the data and math that went into this by clicking on these links:</p>
+    <ul>
+        <li><a href="https://library.ucsd.edu/dc/object/bb3859642r">Mauna Loa Data</a></li>
+        <li><a href="https://data.giss.nasa.gov/gistemp/graphs/graph_data/Global_Mean_Estimates_based_on_Land_and_Ocean_Data/graph.txt">NASA Temperature Anomaly Data</a></li>
+        <li><a href="https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature">Pre-Industrial Baseline</a></li>
+        <li><a href="https://www.ebsco.com/research-starters/oceanography/slab-ocean-model/">Slab Ocean Model</a></li>
+        <li><a href="https://www.gfdl.noaa.gov/blog_held/2-linearity-of-the-forced-response/">Radiative Forcing Differential Equation</a></li>
+        <li><a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Numerically_Solving_Ordinary_Differential_Equations_(Brorson)/04%3A_Predictor-corrector_methods_and_Runge-Kutta/4.06%3A_Runge-Kutta_methods">Fourth Order Runge-Kutta Method</a></li>
+        <li><a href="https://agupubs.onlinelibrary.wiley.com/doi/epdf/10.1029/98GL01908">Carbon Dioxide Forcing Equation (CO₂ on page 3)</a></li>
+        <li><a href="https://www.osti.gov/servlets/purl/548871">August–Roche–Magnus formula (AEKR on page 8)</a></li>
+        <li><a href="https://uw.pressbooks.pub/fundamentalsofclimatechange/chapter/feedback/">Planck Response and Vapor Feedback</a></li>
+    </ul>
+    <p>The code was AI assisted. All words are my own. Substantial amounts of code were my own.</p>
+    <!-- Load D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/mathjs@15.3.0/lib/browser/math.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
